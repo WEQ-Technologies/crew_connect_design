@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Discover products</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./cc.css">
+<script src="./cc-liquid.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7C3AED}a:hover{color:#6527C8}
+.dv-top{flex:none;padding:2px 20px 8px;display:flex;flex-direction:column;gap:8px}
+.dv-top .srch{min-height:42px}
+.dv-row{display:flex;align-items:center;gap:6px}
+.dv-chip{height:32px;min-height:32px;padding:0 12px;font-size:13px}
+.dv-fbtn{width:36px;height:32px;border-radius:16px;flex:none;display:inline-flex;align-items:center;justify-content:center;position:relative;border:1px solid var(--line);background:rgba(255,255,255,.7);color:#3A3546;cursor:pointer}
+.dv-fbtn.on{background:#7C3AED;border-color:#7C3AED;color:#fff}
+.dv-fbtn b{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;border-radius:8px;background:#367A22;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.dv-fbtn:focus-visible,.dv-view button:focus-visible{outline:3px solid #7C3AED;outline-offset:2px}
+.dv-view{display:inline-flex;padding:2px;border-radius:10px;background:rgba(255,255,255,.55);border:1px solid var(--line)}
+.dv-view button{border:0;background:transparent;font:600 12px Inter,system-ui,sans-serif;color:#6B6676;padding:5px 10px;border-radius:8px;cursor:pointer}
+.dv-view button.on{background:#fff;color:#6527C8;box-shadow:0 3px 8px -5px rgba(24,44,30,.4)}
+.oc-tag{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:11px;background:#E6F2DC;color:#2C6619;border:1px solid #B9DBA4;font-size:11px;font-weight:700;white-space:nowrap}
+</style>
+</helmet>
+<div class="ph no-sbar">
+  <div class="bar" style="min-height: 52px"><sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}"><a class="iconbtn" href="{{backHref}}" aria-label="{{cct.common.back}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a></sc-if><div class="ttl" style="padding-left: 12px; font-size: 20px">{{cct.common.discover_products}}</div></div>
+  <!-- R6 · compact top: tabs, search, one row of Rent/Buy chips + filters -->
+  <div class="dv-top">
+    <sc-if value="{{tabbed}}" hint-placeholder-val="{{ true }}"><div class="ls-seg2" role="tablist" aria-label="{{cct.my_listings.listings_views}}"><a class="on" role="tab" aria-selected="true" href="Discover.dc.html">{{cct.common.discover_products}}</a><a role="tab" aria-selected="false" href="MyListings.dc.html">{{cct.common.my_listings}}</a></div></sc-if>
+    <div class="srch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input placeholder="{{cct.discover.search_equipment_providers_or_cities}}" value="{{q}}" onInput="{{onQ}}" aria-label="{{cct.discover.search_equipment_providers_or_cities}}"></div>
+    <div class="dv-row">
+      <div class="chips x sp" role="group" aria-label="{{cct.r3.dv_trade}}" style="flex-wrap: nowrap"><sc-for list="{{modes}}" as="m" hint-placeholder-count="3"><button class="{{m.cls}}" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div>
+      <button class="{{fBtnCls}}" onClick="{{openF}}" aria-label="{{fAria}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"></path><circle cx="15" cy="6" r="2"></circle><circle cx="9" cy="12" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg><sc-if value="{{fHasN}}" hint-placeholder-val="{{ false }}"><b>{{fN}}</b></sc-if></button>
+    </div>
+  </div>
+  <div class="sc" style="padding-top: 2px; gap: 10px">
+    <div class="row" style="gap: 8px"><div class="t-s mut sp" role="status"><b style="color: #1A1820">{{count}}</b> {{countWord}}</div><div class="dv-view" role="tablist" aria-label="{{cct.r6.dv_view}}"><button role="tab" class="{{vListCls}}" aria-selected="{{vListOn}}" onClick="{{toList}}">{{cct.r6.dv_listings}}</button><button role="tab" class="{{vVendCls}}" aria-selected="{{vVendOn}}" onClick="{{toVend}}">{{cct.r6.dv_vendors}}</button></div></div>
+    <!-- Vendor profile, opted in to collaborate: explore other vendors for subcontracting (inside Shop, no separate section) -->
+    <sc-if value="{{showCollabBar}}" hint-placeholder-val="{{ false }}"><div class="glass-inset row" style="gap: 8px; padding: 8px 10px; border-radius: 12px"><span class="oc-tag">{{cct.r6.oc_tag}}</span><span class="t-c sp">{{cct.r6.dv_collab_hint}}</span><button class="{{ocFilterCls}}" aria-pressed="{{ocOnStr}}" onClick="{{toggleOc}}">{{cct.r6.dv_collab_only}}</button></div></sc-if>
+    <sc-if value="{{showCollabOff}}" hint-placeholder-val="{{ false }}"><div class="t-c mut" style="padding: 0 2px">{{cct.r6.dv_collab_off}}</div></sc-if>
+    <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px" aria-busy="true" aria-label="{{cct.discover.loading_product_providers}}">
+        <div class="card"><div class="row" style="gap: 12px"><div class="skel" style="width: 64px; height: 64px; border-radius: 14px"></div><div class="sp" style="display: flex; flex-direction: column; gap: 8px"><div class="skel" style="height: 14px; width: 70%"></div><div class="skel" style="height: 12px; width: 50%"></div></div></div></div>
+        <div class="card"><div class="row" style="gap: 12px"><div class="skel" style="width: 64px; height: 64px; border-radius: 14px"></div><div class="sp" style="display: flex; flex-direction: column; gap: 8px"><div class="skel" style="height: 14px; width: 60%"></div><div class="skel" style="height: 12px; width: 40%"></div></div></div></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{showList}}" hint-placeholder-val="{{ true }}">
+      <sc-for list="{{items}}" as="l" hint-placeholder-count="5">
+        <a class="card" href="VendorPublic.dc.html" data-tab="listings" aria-label="{{l.name}} · {{l.vendor}}" style="text-decoration: none; color: inherit; flex-direction: row; gap: 12px; align-items: flex-start; padding: 12px">
+          <span style="{{l.thumb}}" role="img" aria-label="{{l.name}}"></span>
+          <span class="sp" style="min-width: 0; display: flex; flex-direction: column; gap: 3px">
+            <span class="t-h3 clamp2">{{l.name}}</span>
+            <span class="t-c mut trunc">{{l.vendor}} · {{l.city}}</span>
+            <span class="row" style="gap: 6px; margin-top: 2px"><span class="tag" style="height: 22px">{{l.modeLabel}}</span><span class="t-s b sp" style="color: #1A1820">{{l.price}} <span class="t-c mut" style="font-weight: 500">{{l.unit}}</span></span></span>
+          </span>
+        </a>
+      </sc-for>
+    </sc-if>
+    <sc-if value="{{showVend}}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{vendors}}" as="v" hint-placeholder-count="4">
+        <div class="card" style="gap: 8px; padding: 12px">
+          <a href="VendorPublic.dc.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px" aria-label="{{cct.r3.dv_view_profile}}: {{v.name}}">
+            <div class="row" style="gap: 12px"><span class="av av-biz" data-ini="{{v.pic}}" aria-hidden="true" style="width: 44px; height: 44px; font-size: 14px; flex: none">{{v.pic}}</span><div class="sp" style="min-width: 0"><div class="t-h3 trunc">{{v.name}}</div><div class="t-c mut trunc">{{v.cat}} · {{v.city}}</div></div><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: #6B6676"><path d="m9 18 6-6-6-6"></path></svg></div>
+            <div class="t-s clamp2">{{v.blurb}}</div>
+            <div class="chips"><span class="tag">{{v.mode}}</span><span class="tag">{{v.n}}{{cct.discover.listings}}</span><sc-if value="{{v.collab}}" hint-placeholder-val="{{ false }}"><span class="oc-tag">{{cct.r6.oc_tag}}</span></sc-if></div>
+          </a>
+          <div class="row" style="gap: 8px"><a class="btn btn-s btn-sm" href="VendorPublic.dc.html" data-tab="listings" style="flex: 1">{{cct.r3.dv_view_listings}}</a><a class="btn btn-t btn-sm" href="VendorPublic.dc.html" style="flex: 1">{{cct.r3.dv_view_profile}}</a></div>
+        </div>
+      </sc-for>
+    </sc-if>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <div class="empty"><div class="t-h3">{{cct.discover.no_product_providers_found}}</div><div class="t-s mut">{{cct.discover.try_a_broader_category_or}}</div><button class="btn btn-s btn-sm" onClick="{{reset}}">{{cct.common.clear_filters}}</button></div>
+    </sc-if>
+  </div>
+  <!-- compact filter sheet -->
+  <sc-if value="{{fOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="scrim" onClick="{{fClose}}" style="z-index: 60"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="df-t" onClick="{{fStop}}" style="gap: 14px">
+      <div class="grab"></div>
+      <div class="row"><div class="t-h2 sp" id="df-t">{{cct.common.filters}}</div><button class="btn btn-t btn-sm" onClick="{{fClear}}" style="padding-right: 0">{{cct.common.clear}}</button></div>
+      <div class="fld"><span class="lbl" id="df-c">{{cct.common.category}}</span><div class="chips" role="group" aria-labelledby="df-c"><sc-for list="{{fOpts}}" as="o" hint-placeholder-count="5"><button class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.toggle}}">{{o.label}}</button></sc-for></div></div>
+      <button class="btn btn-p w100" onClick="{{fShow}}">{{fShowLabel}}</button>
+    </div></div>
+  </sc-if>
+  <sc-if value="{{ownNav}}" hint-placeholder-val="{{ false }}">
+  <dc-import name="RoleNav" fit="yes" active="" hint-size="390px,80px"></dc-import>
+  </sc-if>
+</div>
+</x-dc>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tabbed":{"editor":"enum","options":["","yes"],"default":""},"role":{"editor":"enum","options":["vendor","poster","seeker"],"default":"seeker"},"store":{"editor":null},"$preview":{"width":390,"height":844}}'>
+/* CrewConnect content: user-facing text is read from crewconnect_content.json by content key. Edit the text there, not here. */
+var CC = (function (w) {
+  if (w.__ccContent) return w.__ccContent;
+  var doc = null, src = './crewconnect_content.json';
+  try {
+    var R = w.__resources, B = w.__resourceBlobs, k, v;
+    if (R) for (k in R) if (/crewconnect_content\.json$/.test(k)) { v = R[k]; if (B && B[v] instanceof Blob) v = URL.createObjectURL(B[v]); else if (B && B[k] instanceof Blob) v = URL.createObjectURL(B[k]); src = v; break; }
+    var x = new XMLHttpRequest(); x.open('GET', src, false); x.send(null);
+    if (x.status === 200 || (x.status === 0 && x.responseText)) doc = JSON.parse(x.responseText);
+  } catch (e) { console.error('[CrewConnect] crewconnect_content.json could not be loaded', e); }
+  var flat = {}, tree = {}, vmap = {}, changed = false;
+  function put(e) {
+    var t = (e.client_text === undefined || e.client_text === null || e.client_text === '') ? e.original_text : String(e.client_text);
+    flat[e.content_key] = t;
+    var p = e.content_key.split('.'), o = tree;
+    for (var i = 0; i < p.length - 1; i++) o = o[p[i]] || (o[p[i]] = {});
+    o[p[p.length - 1]] = t;
+    if (e.binding && e.binding !== 'direct' && t !== e.original_text) { vmap[e.original_text] = t; changed = true; }
+  }
+  if (doc) { (doc.shared || []).forEach(put); (doc.screens || []).forEach(function (s) { (s.content || []).forEach(put); }); }
+  else console.error('[CrewConnect] content file missing: text keys will show instead of copy');
+  return (w.__ccContent = { doc: doc, ok: !!doc, flat: flat, tree: tree, vmap: vmap, changed: changed });
+})(window);
+var cct = CC.tree;
+function cc(key, vars) {
+  var t = CC.flat[key];
+  if (t === undefined) return CC.ok ? '' : '[' + key + ']';
+  return vars ? t.replace(/\{(\w+)\}/g, function (m, n) { return Object.prototype.hasOwnProperty.call(vars, n) ? vars[n] : m; }) : t;
+}
+function ccv(x) { return (CC.changed && typeof x === 'string' && Object.prototype.hasOwnProperty.call(CC.vmap, x)) ? CC.vmap[x] : x; }
+function ccHook(C, skip) {
+  var rv = C.prototype.renderVals;
+  function tr(v, d, keep) {
+    if (typeof v === 'string') return ccv(v);
+    if (!v || typeof v !== 'object' || d > 6 || keep.indexOf(v) >= 0) return v;
+    var proto = Object.getPrototypeOf(v), out = v, i, k, n;
+    if (Array.isArray(v)) { for (i = 0; i < v.length; i++) { n = tr(v[i], d + 1, keep); if (n !== v[i]) { if (out === v) out = v.slice(); out[i] = n; } } return out; }
+    if (proto !== Object.prototype && proto !== null) return v;
+    for (k in v) { if (/^(v|value|id|key|href|src|cls|class\w*|\w*Cls|style|\w*Style|ini|data\w*|code|store|act)$/.test(k)) continue; n = tr(v[k], d + 1, keep); if (n !== v[k]) { if (out === v) out = Object.assign({}, v); out[k] = n; } }
+    return out;
+  }
+  C.prototype.renderVals = function () {
+    var o = rv.apply(this, arguments) || {};
+    if (CC.changed) {
+      var keep = [], self = this, k;
+      ['props', 'state'].forEach(function (s) { var x = self[s]; if (x && typeof x === 'object') { keep.push(x); for (k in x) if (x[k] && typeof x[k] === 'object') keep.push(x[k]); } });
+      var r = {};
+      for (k in o) r[k] = (skip.indexOf(k) >= 0) ? o[k] : tr(o[k], 0, keep);
+      o = r;
+    }
+    o.cct = cct;
+    return o;
+  };
+}
+
+// R5 · one illustrated thumbnail per inventory item (matched to the item, never shared across different items)
+var CCTHUMB = (function () {
+  var T = {"alexa": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23EFEAFE%22/%3E%3Cstop offset=%221%22 stop-color=%22%23D9CCFB%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M14 104h92%22 stroke=%22%232E2547%22 stroke-opacity=%22.18%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%232E2547%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M22 46h56v36H22z%22 fill=%22%23B9A2F5%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M22 46h56v36H22z%22/%3E%3Cpath d=%22M78 52l18-6v36l-18-6z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M78 52l18-6v36l-18-6z%22/%3E%3Cpath d=%22M30 36h24v10H30z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M30 36h24v10H30z%22/%3E%3Cpath d=%22M10 64a8 8 0 1 0 16 0a8 8 0 1 0 -16 0%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M10 64a8 8 0 1 0 16 0a8 8 0 1 0 -16 0%22/%3E%3Cpath d=%22M40 82l-10 22M52 82v22M64 82l10 22%22/%3E%3Cpath d=%22M60 30h22v12H60z%22 fill=%22%23E3D8FD%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M60 30h22v12H60z%22/%3E%3C/g%3E%3C/svg%3E", "cooke": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FFF6DA%22/%3E%3Cstop offset=%221%22 stop-color=%22%23F6E3A6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M14 104h92%22 stroke=%22%232E2547%22 stroke-opacity=%22.18%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%232E2547%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M18 40h12v40h-12z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M18 40h12v40h-12z%22/%3E%3Cpath d=%22M18 52h12%22 stroke-opacity=%22.5%22/%3E%3Cpath d=%22M34 46h12v34h-12z%22 fill=%22%23F6C64A%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M34 46h12v34h-12z%22/%3E%3Cpath d=%22M34 58h12%22 stroke-opacity=%22.5%22/%3E%3Cpath d=%22M50 40h12v40h-12z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M50 40h12v40h-12z%22/%3E%3Cpath d=%22M50 52h12%22 stroke-opacity=%22.5%22/%3E%3Cpath d=%22M66 46h12v34h-12z%22 fill=%22%23F6C64A%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M66 46h12v34h-12z%22/%3E%3Cpath d=%22M66 58h12%22 stroke-opacity=%22.5%22/%3E%3Cpath d=%22M82 40h12v40h-12z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M82 40h12v40h-12z%22/%3E%3Cpath d=%22M82 52h12%22 stroke-opacity=%22.5%22/%3E%3Cpath d=%22M98 46h12v34h-12z%22 fill=%22%23F6C64A%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M98 46h12v34h-12z%22/%3E%3Cpath d=%22M98 58h12%22 stroke-opacity=%22.5%22/%3E%3C/g%3E%3C/svg%3E", "fx6": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23E9F0FB%22/%3E%3Cstop offset=%221%22 stop-color=%22%23C9DDF3%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M14 104h92%22 stroke=%22%232E2547%22 stroke-opacity=%22.18%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%232E2547%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M30 44h44v38H30z%22 fill=%22%238FB3E6%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M30 44h44v38H30z%22/%3E%3Cpath d=%22M72 63a12 12 0 1 0 24 0a12 12 0 1 0 -24 0%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M72 63a12 12 0 1 0 24 0a12 12 0 1 0 -24 0%22/%3E%3Cpath d=%22M78 63a6 6 0 1 0 12 0a6 6 0 1 0 -12 0%22/%3E%3Cpath d=%22M36 34h18v10H36z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M36 34h18v10H36z%22/%3E%3Cpath d=%22M74 52h-4M40 60h16%22 stroke-opacity=%22.6%22/%3E%3C/g%3E%3C/svg%3E", "fx3": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23E7F3F8%22/%3E%3Cstop offset=%221%22 stop-color=%22%23C6E2EC%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M14 104h92%22 stroke=%22%232E2547%22 stroke-opacity=%22.18%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%232E2547%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 50h48v30H24z%22 fill=%22%239CCFE0%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M24 50h48v30H24z%22/%3E%3Cpath d=%22M67 65a13 13 0 1 0 26 0a13 13 0 1 0 -26 0%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M67 65a13 13 0 1 0 26 0a13 13 0 1 0 -26 0%22/%3E%3Cpath d=%22M74 65a6 6 0 1 0 12 0a6 6 0 1 0 -12 0%22/%3E%3Cpath d=%22M24 40h20v10H24z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M24 40h20v10H24z%22/%3E%3Cpath d=%22M50 36h18v8H50z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M50 36h18v8H50z%22/%3E%3Cpath d=%22M58 36v-6M54 30h8%22/%3E%3C/g%3E%3C/svg%3E", "tilta": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23F1ECFE%22/%3E%3Cstop offset=%221%22 stop-color=%22%23DCCFFC%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M14 104h92%22 stroke=%22%232E2547%22 stroke-opacity=%22.18%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%232E2547%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 70h92M14 78h92%22/%3E%3Cpath d=%22M40 62a16 16 0 1 0 32 0a16 16 0 1 0 -32 0%22 fill=%22%23C9B8FB%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M40 62a16 16 0 1 0 32 0a16 16 0 1 0 -32 0%22/%3E%3Cpath d=%22M49 62a7 7 0 1 0 14 0a7 7 0 1 0 -14 0%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M49 62a7 7 0 1 0 14 0a7 7 0 1 0 -14 0%22/%3E%3Cpath d=%22M50 82h12v14H50z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M50 82h12v14H50z%22/%3E%3Cpath d=%22M72.0 62.0l3.0 0.0%22/%3E%3Cpath d=%22M64.0 75.9l1.5 2.6%22/%3E%3Cpath d=%22M48.0 75.9l-1.5 2.6%22/%3E%3Cpath d=%22M40.0 62.0l-3.0 0.0%22/%3E%3Cpath d=%22M48.0 48.1l-1.5 -2.6%22/%3E%3Cpath d=%22M64.0 48.1l1.5 -2.6%22/%3E%3C/g%3E%3C/svg%3E", "monitor": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23EAF4E2%22/%3E%3Cstop offset=%221%22 stop-color=%22%23CFE6C0%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M14 104h92%22 stroke=%22%232E2547%22 stroke-opacity=%22.18%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%232E2547%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M18 34h76v50H18z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M18 34h76v50H18z%22/%3E%3Cpath d=%22M24 40h64v38H24z%22 fill=%22%239FD08A%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M24 40h64v38H24z%22/%3E%3Cpath d=%22M30 70l12-12 10 8 14-16 16 20%22/%3E%3Cpath d=%22M56 84v14M44 98h24%22/%3E%3Cpath d=%22M32 50a4 4 0 1 0 8 0a4 4 0 1 0 -8 0%22/%3E%3C/g%3E%3C/svg%3E", "aputure": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FFF1E6%22/%3E%3Cstop offset=%221%22 stop-color=%22%23FAD7BC%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M14 104h92%22 stroke=%22%232E2547%22 stroke-opacity=%22.18%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%232E2547%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M26 26h40v34H26z%22 fill=%22%23FFD8A8%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M26 26h40v34H26z%22/%3E%3Cpath d=%22M35 43a11 11 0 1 0 22 0a11 11 0 1 0 -22 0%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M35 43a11 11 0 1 0 22 0a11 11 0 1 0 -22 0%22/%3E%3Cpath d=%22M46 60v38M46 98l-16 6M46 98l16 6M70 34l14-6M70 44h16M70 54l14 6%22 /%3E%3Cpath d=%22M74 70h24v30H74z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M74 70h24v30H74z%22/%3E%3Cpath d=%22M86 70v-8%22/%3E%3C/g%3E%3C/svg%3E", "cstand": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23EDEFF3%22/%3E%3Cstop offset=%221%22 stop-color=%22%23D3D8E2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M14 104h92%22 stroke=%22%232E2547%22 stroke-opacity=%22.18%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%232E2547%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 30v62M24 92l-8 12M24 92l8 12M24 44l14 -8%22/%3E%3Cpath d=%22M44 30v62M44 92l-8 12M44 92l8 12M44 44l14 -8%22/%3E%3Cpath d=%22M64 30v62M64 92l-8 12M64 92l8 12M64 44l14 -8%22/%3E%3Cpath d=%22M84 30v62M84 92l-8 12M84 92l8 12M84 44l14 -8%22/%3E%3Cpath d=%22M18 22h84v8H18z%22 fill=%22%23AEB8CC%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M18 22h84v8H18z%22/%3E%3C/g%3E%3C/svg%3E", "mic": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23F4ECFB%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E2CFF4%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M14 104h92%22 stroke=%22%232E2547%22 stroke-opacity=%22.18%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%232E2547%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M30 56h52v14H30z%22 fill=%22%23C9A7EE%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M30 56h52v14H30z%22/%3E%3Cpath d=%22M82 58h10v10H82z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M82 58h10v10H82z%22/%3E%3Cpath d=%22M38 70v4h36v-4%22/%3E%3Cpath d=%22M56 74v26M44 100h24%22/%3E%3Cpath d=%22M36 56v14%22 stroke-opacity=%22.45%22/%3E%3Cpath d=%22M42 56v14%22 stroke-opacity=%22.45%22/%3E%3Cpath d=%22M48 56v14%22 stroke-opacity=%22.45%22/%3E%3Cpath d=%22M54 56v14%22 stroke-opacity=%22.45%22/%3E%3Cpath d=%22M60 56v14%22 stroke-opacity=%22.45%22/%3E%3Cpath d=%22M66 56v14%22 stroke-opacity=%22.45%22/%3E%3C/g%3E%3C/svg%3E", "drone": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23E8F6F2%22/%3E%3Cstop offset=%221%22 stop-color=%22%23C5E8DE%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M14 104h92%22 stroke=%22%232E2547%22 stroke-opacity=%22.18%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%232E2547%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M44 54h32v16H44z%22 fill=%22%238ED2BE%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M44 54h32v16H44z%22/%3E%3Cpath d=%22M44 58l-20-14M76 58l20-14M44 66l-20 14M76 66l20 14%22/%3E%3Cpath d=%22M12 44h24%22/%3E%3Cpath d=%22M84 44h24%22/%3E%3Cpath d=%22M12 80h24%22/%3E%3Cpath d=%22M84 80h24%22/%3E%3Cpath d=%22M54 78a6 6 0 1 0 12 0a6 6 0 1 0 -12 0%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M54 78a6 6 0 1 0 12 0a6 6 0 1 0 -12 0%22/%3E%3C/g%3E%3C/svg%3E", "resolve": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FDECEA%22/%3E%3Cstop offset=%221%22 stop-color=%22%23F6C9C3%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M14 104h92%22 stroke=%22%232E2547%22 stroke-opacity=%22.18%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%232E2547%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 50h92v34H14z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M14 50h92v34H14z%22/%3E%3Cpath d=%22M22 67a10 10 0 1 0 20 0a10 10 0 1 0 -20 0%22 fill=%22%23F0A497%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M22 67a10 10 0 1 0 20 0a10 10 0 1 0 -20 0%22/%3E%3Cpath d=%22M29 67a3 3 0 1 0 6 0a3 3 0 1 0 -6 0%22/%3E%3Cpath d=%22M50 67a10 10 0 1 0 20 0a10 10 0 1 0 -20 0%22 fill=%22%23F0A497%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M50 67a10 10 0 1 0 20 0a10 10 0 1 0 -20 0%22/%3E%3Cpath d=%22M57 67a3 3 0 1 0 6 0a3 3 0 1 0 -6 0%22/%3E%3Cpath d=%22M78 67a10 10 0 1 0 20 0a10 10 0 1 0 -20 0%22 fill=%22%23F0A497%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M78 67a10 10 0 1 0 20 0a10 10 0 1 0 -20 0%22/%3E%3Cpath d=%22M85 67a3 3 0 1 0 6 0a3 3 0 1 0 -6 0%22/%3E%3Cpath d=%22M20 56h8M92 56h8%22 stroke-opacity=%22.5%22/%3E%3C/g%3E%3C/svg%3E", "gear": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23EAF4E2%22/%3E%3Cstop offset=%221%22 stop-color=%22%23CFE6C0%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M14 104h92%22 stroke=%22%232E2547%22 stroke-opacity=%22.18%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%232E2547%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 46h72v44H24z%22 fill=%22%239FD08A%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M24 46h72v44H24z%22/%3E%3Cpath d=%22M44 34h32v12H44z%22 fill=%22%23fff%22 stroke=%22none%22 transform=%22translate%283 3%29%22/%3E%3Cpath d=%22M44 34h32v12H44z%22/%3E%3Cpath d=%22M24 62h72%22/%3E%3C/g%3E%3C/svg%3E"};
+  var M = [[/alexa/i, 'alexa'], [/cooke|prime set|lens/i, 'cooke'], [/fx6/i, 'fx6'], [/fx3/i, 'fx3'], [/tilta|follow focus/i, 'tilta'], [/smallhd|monitor/i, 'monitor'], [/aputure|600d|light/i, 'aputure'], [/c-stand|stand set/i, 'cstand'], [/sennheiser|mkh|mic|boom/i, 'mic'], [/dji|inspire|drone/i, 'drone'], [/resolve|panel/i, 'resolve']];
+  return function (name) { for (var i = 0; i < M.length; i++) if (M[i][0].test(name || '')) return T[M[i][1]]; return T.gear; };
+})();
+
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    // Vendors (sample). collab = opted in to "Open to collaborate (sub-contracting)" at vendor registration.
+    this.data = [
+      { name: 'Vendor House', cat: cc("common.camera_and_lenses"), city: cc("common.mumbai"), mode: cc("common.rent_and_buy"), m: ['Rent', 'Buy'], n: 14, blurb: cc("discover.camera_bodies_cine_lenses_and"), collab: true },
+      { name: 'Kilowatt Lighting Co.', cat: cc("common.lighting_and_grip"), city: cc("common.mumbai"), mode: 'Rent', m: ['Rent'], n: 32, blurb: cc("discover.hmis_led_panels_generators_and"), collab: true },
+      { name: cc("common.quiet_room_audio"), cat: 'Sound', city: cc("common.pune"), mode: cc("common.rent_and_buy"), m: ['Rent', 'Buy'], n: 9, blurb: cc("discover.field_recorders_wireless_kits_and"), collab: false },
+      { name: cc("common.skyframe_aerials"), cat: cc("discover.drones"), city: cc("common.bengaluru"), mode: 'Rent', m: ['Rent'], n: 6, blurb: cc("discover.cinema_drones_with_licensed_pilots"), collab: true },
+      { name: cc("discover.wardrobe_junction"), cat: cc("common.costume_and_props"), city: cc("common.hyderabad"), mode: cc("common.rent_and_buy"), m: ['Rent', 'Buy'], n: 120, blurb: cc("discover.period_and_contemporary_costume_stock"), collab: false }
+    ];
+    // Inventory listings (sample) — what Crew Members mainly browse in the Shop.
+    this.items = [
+      { name: 'ARRI Alexa Mini LF — full kit', v: 0, mode: 'Rent', price: '₹28,000', unit: '/ day' },
+      { name: 'Cooke S4/i prime set (6 lenses)', v: 0, mode: 'Rent', price: '₹12,500', unit: '/ day' },
+      { name: 'Used Sony FX6 body (1,200 hrs)', v: 0, mode: 'Buy', price: '₹3,40,000', unit: '' },
+      { name: 'Aputure 600d Pro (pair) with stands', v: 1, mode: 'Rent', price: '₹6,000', unit: '/ day' },
+      { name: 'Matthews C-stand set (10)', v: 1, mode: 'Rent', price: '₹2,500', unit: '/ day' },
+      { name: 'Sennheiser MKH 416 boom kit', v: 2, mode: 'Rent', price: '₹1,800', unit: '/ day' },
+      { name: 'SmallHD Cine 7 monitor', v: 2, mode: 'Buy', price: '₹1,45,000', unit: '' },
+      { name: 'DJI Inspire 3 with licensed pilot', v: 3, mode: 'Rent', price: '₹35,000', unit: '/ day' }
+    ];
+    this.state = { q: '', cat: [], mode: 'All', loading: false, view: 'list', oc: false };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  load(patch) { this.setState({ ...patch, loading: true }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ loading: false }), 450); }
+  renderVals() {
+    const s = this.state, q = s.q.trim().toLowerCase();
+    const role = this.props.role ?? 'seeker';
+    const st = this.props.store || {};
+    const R = st.roles || { crew: true, vendor: true };
+    const isV = role === 'vendor' || (!R.crew && !!R.vendor) || (st.active === 'vendor' && !!R.vendor);
+    const meCollab = st.collab !== false; // vendor's own opt-in (sample vendor accounts opted in)
+    const CATS = [cc("common.camera_and_lenses"), cc("common.lighting_and_grip"), 'Sound', cc("discover.drones"), cc("common.costume_and_props")];
+    const catOk = (c, cats) => !cats.length || cats.indexOf(c) >= 0;
+    const vOk = (v, cats) => catOk(v.cat, cats) && (s.mode === 'All' || v.m.indexOf(s.mode) >= 0) && (!(isV && s.oc) || v.collab) && (!q || (v.name + v.cat + v.city + v.blurb).toLowerCase().includes(q));
+    const iOk = (it, cats) => { const v = this.data[it.v]; return catOk(v.cat, cats) && (s.mode === 'All' || it.mode === s.mode) && (!q || (it.name + v.name + v.city).toLowerCase().includes(q)); };
+    const vlist = this.data.filter((v) => vOk(v, s.cat));
+    const ilist = this.items.filter((it) => iOk(it, s.cat));
+    const showVend = s.view === 'vend', n = showVend ? vlist.length : ilist.length;
+    const FD = s.fDraft || s.cat;
+    const fCount = showVend ? this.data.filter((v) => vOk(v, FD)).length : this.items.filter((it) => iOk(it, FD)).length;
+    const fN = s.cat.length;
+    return {
+      isVendor: role === 'vendor', notVendor: role !== 'vendor', tabbed: this.props.tabbed === 'yes', showBack: role !== 'vendor' && this.props.tabbed !== 'yes', ownNav: role === 'vendor' && this.props.tabbed !== 'yes',
+      backHref: role === 'poster' ? 'PosterHome.dc.html' : 'MyListings.dc.html',
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
+      modes: [['All', cc("r3.dv_all")], ['Rent', cc("r3.dv_rent")], ['Buy', cc("r3.dv_buy_sell")]].map(([k, l]) => ({ label: l, on: String(s.mode === k), cls: (s.mode === k ? 'chip on' : 'chip') + ' dv-chip', pick: () => this.load({ mode: k }) })),
+      fBtnCls: fN ? 'dv-fbtn on' : 'dv-fbtn', fHasN: fN > 0, fN, fAria: cc("discover.open_filters") + fN + cc("discover.selected"),
+      fOpen: !!s.fOpen, openF: () => this.setState({ fOpen: true, fDraft: s.cat.slice() }), fClose: () => this.setState({ fOpen: false, fDraft: null }), fStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      fOpts: CATS.map((c) => { const on = FD.indexOf(c) >= 0; return { label: c, on: String(on), cls: on ? 'chip on' : 'chip', toggle: () => this.setState({ fDraft: on ? FD.filter((x) => x !== c) : FD.concat([c]) }) }; }),
+      fClear: () => this.setState({ fDraft: [] }), fShow: () => { this.setState({ fOpen: false, fDraft: null }); this.load({ cat: FD }); },
+      fShowLabel: cc(showVend ? "r6.dv_show_vendors" : "r6.dv_show_listings", { n: fCount }),
+      vListCls: showVend ? '' : 'on', vVendCls: showVend ? 'on' : '', vListOn: String(!showVend), vVendOn: String(showVend),
+      toList: () => this.load({ view: 'list' }), toVend: () => this.load({ view: 'vend' }),
+      showCollabBar: showVend && isV && meCollab, showCollabOff: showVend && isV && !meCollab,
+      ocOnStr: String(!!s.oc), ocFilterCls: (s.oc ? 'chip on' : 'chip') + ' dv-chip', toggleOc: () => this.load({ oc: !s.oc }),
+      loading: s.loading, ready: !s.loading, showList: !s.loading && !showVend, showVend: !s.loading && showVend,
+      count: n, countWord: showVend ? (n === 1 ? cc("discover.product_provider") : cc("discover.product_providers")) : (n === 1 ? cc("r6.dv_listing") : cc("r6.dv_listings_n")),
+      items: ilist.map((l) => { const v = this.data[l.v]; return { ...l, vendor: v.name, city: v.city, modeLabel: l.mode === 'Buy' ? cc("r6.dv_for_sale") : cc("r6.dv_for_rent"),
+        thumb: 'width:64px;height:64px;border-radius:14px;flex:none;background:#fff center/cover no-repeat url("' + CCTHUMB(l.name) + '");border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 14px -10px rgba(46,37,71,.45)' }; }),
+      vendors: vlist.map((v) => ({ ...v, pic: v.name.split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase(), collab: !!v.collab })),
+      empty: !s.loading && n === 0,
+      reset: () => this.load({ q: '', cat: [], mode: 'All', oc: false })
+    };
+  }
+}
+ccHook(Component, ["q","fStop","fClear","fShow","items","vendors"]);
+</script>
+</body>
+</html>
