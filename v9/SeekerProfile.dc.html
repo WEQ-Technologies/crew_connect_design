@@ -295,13 +295,24 @@ a{color:#7C3AED}a:hover{color:#6527C8}
         <sc-if value="{{pfv.titles.hasHelp}}" hint-placeholder-val="{{ true }}"><span class="help">{{pfv.titles.help}}</span></sc-if>
       </div>
       <sc-if value="{{pfv.titles.hasPrimary}}" hint-placeholder-val="{{ false }}"><span class="help" style="margin-top: -10px">{{pfv.titles.primaryHint}}</span></sc-if>
-      <div class="fld"><span class="lbl" id="pf-alt-l">Alternative Work Title <span class="opt">Optional</span></span>
-        <div class="alt-grid" role="group" aria-labelledby="pf-alt-l">
-          <div class="fld"><label class="lbl lbl-s" for="pf-alt-v">Vertical</label><select id="pf-alt-v" class="inp" value="{{pfv.altVert}}" onChange="{{pfv.onAltVert}}"><option value="">Select vertical</option><sc-for list="{{pfv.altVerts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></div>
-          <div class="fld"><label class="lbl lbl-s" for="pf-alt-d">Department</label><select id="pf-alt-d" class="{{pfv.altDCls}}" value="{{pfv.altDept}}" onChange="{{pfv.onAltDept}}" disabled="{{pfv.altDDis}}"><option value="">{{pfv.altDPh}}</option><sc-for list="{{pfv.altDepts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></div>
-          <div class="fld"><label class="lbl lbl-s" for="pf-alt-t">Work Title</label><select id="pf-alt-t" class="{{pfv.altTCls}}" value="{{pfv.altTitle}}" onChange="{{pfv.onAltTitle}}" disabled="{{pfv.altTDis}}"><option value="">{{pfv.altTPh}}</option><sc-for list="{{pfv.altTitles}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></div>
+      <!-- R14 · Alternative Work Titles: one or more entries, each Vertical → Department → Work Title -->
+          <div class="fld"><span class="lbl" id="pf-alt-l">Alternative Work Title <span class="opt">Optional</span></span>
+        <div class="alt-list" role="group" aria-labelledby="pf-alt-l">
+          <sc-for list="{{pfv.altRows}}" as="r" hint-placeholder-count="1"><div class="alt-row">
+            <div class="row" style="gap: 8px"><span class="t-c b sp">{{r.label}}</span><sc-if value="{{r.canRemove}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-t btn-sm" onClick="{{r.remove}}" aria-label="{{r.removeAria}}" style="min-height: 32px; padding: 0 4px">Remove</button></sc-if></div>
+            <div class="alt-grid">
+              <div class="fld"><label class="lbl lbl-s" for="{{r.idV}}">Vertical</label><select id="{{r.idV}}" class="inp" value="{{r.vert}}" onChange="{{r.onVert}}"><option value="">Select vertical</option><sc-for list="{{r.verts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></div>
+              <div class="fld"><label class="lbl lbl-s" for="{{r.idD}}">Department</label><select id="{{r.idD}}" class="{{r.dCls}}" value="{{r.dept}}" onChange="{{r.onDept}}" disabled="{{r.dDis}}"><option value="">{{r.dPh}}</option><sc-for list="{{r.depts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></div>
+              <div class="fld"><label class="lbl lbl-s" for="{{r.idT}}">Work Title</label><select id="{{r.idT}}" class="{{r.tCls}}" value="{{r.title}}" onChange="{{r.onTitle}}" disabled="{{r.tDis}}"><option value="">{{r.tPh}}</option><sc-for list="{{r.titles}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></div>
+            </div>
+          </div></sc-for>
+          <button type="button" class="btn btn-s btn-sm alt-add" onClick="{{pfv.altAdd}}" disabled="{{pfv.altAddOff}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add Another Work Title</button>
         </div>
         <span class="help">{{pfv.altHelp2}}</span></div>
+          <!-- R14 · Full-time employment: Company Name appears (and is required) only for Yes -->
+          <div class="fld"><span class="lbl" id="pf-ft-l">Are you a full time employee?</span>
+            <div class="seg" role="radiogroup" aria-labelledby="pf-ft-l" style="grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" role="radio" class="{{pfv.ftYesCls}}" aria-checked="{{pfv.ftYes}}" onClick="{{pfv.pickFtYes}}">Yes</button><button type="button" role="radio" class="{{pfv.ftNoCls}}" aria-checked="{{pfv.ftNo}}" onClick="{{pfv.pickFtNo}}">No</button></div></div>
+          <sc-if value="{{pfv.ftYes}}" hint-placeholder-val="{{ false }}"><div class="fld"><label class="lbl" for="pf-co">Company Name <span class="req">*</span></label><input id="pf-co" class="{{pfv.coCls}}" placeholder="Enter the company you work for" value="{{pfv.company}}" onChange="{{pfv.onCompany}}" autocomplete="organization" aria-required="true"><sc-if value="{{pfv.coErr}}" hint-placeholder-val="{{ false }}"><span class="errt"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.01"></path></svg>Enter your company name</span></sc-if></div></sc-if>
       <div class="row" style="gap: 12px; align-items: flex-start"><div class="fld" style="width: 132px; flex: none"><label class="lbl" for="pf-yrs">Experience (years) <span class="req">*</span></label><div class="row pf-step"><button class="iconbtn" onClick="{{pfv.yrsDec}}" aria-label="Fewer years">−</button><input id="pf-yrs" class="{{pfv.yrsCls}}" inputmode="numeric" placeholder="Years" value="{{pfv.yrs}}" onChange="{{pfv.onYrs}}" style="text-align: center; padding: 0 4px"><button class="iconbtn" onClick="{{pfv.yrsInc}}" aria-label="More years">+</button></div></div>
       <div class="sp"><div class="fld"><span class="lbl">{{pfv.sen.label}}<sc-if value="{{pfv.sen.req}}" hint-placeholder-val="{{ true }}"> <span class="req">*</span></sc-if><sc-if value="{{pfv.sen.notReq}}" hint-placeholder-val="{{ false }}"> <span class="opt">Optional</span></sc-if></span>
         <button class="{{pfv.sen.btnCls}}" onClick="{{pfv.sen.open}}" disabled="{{pfv.sen.disabled}}" aria-haspopup="dialog" style="display: flex; align-items: center; justify-content: space-between; text-align: left; cursor: pointer; font: inherit"><span class="{{pfv.sen.btnTxtCls}}">{{pfv.sen.btnText}}</span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: #6B6676"><path d="m6 9 6 6 6-6"></path></svg></button>
@@ -613,10 +624,20 @@ var PFX = (function () {
     var p = {}; v.equip.forEach(function (k) { p[k] = (v.prof || {})[k] || 'PRF-02'; }); v.prof = p;
     return v;
   }
+  // R14 · Alternative Work Titles as a list of { vert, dept, title }; older single-entry profiles are read as a one-item list.
+  function alts(v) {
+    if (Array.isArray(v.alts) && v.alts.length) return v.alts;
+    return [{ vert: v.altVert || '', dept: v.altDept || '', title: v.altTitle || '' }];
+  }
+  function withAlts(v, A) {
+    var L = PM.label, first = A[0] || {};
+    return Object.assign({}, v, { alts: A, altVert: first.vert || '', altDept: first.dept || '', altTitle: first.title || '',
+      alt: A.filter(function (r) { return r.title; }).map(function (r) { return L(r.title); }).join(', ') });
+  }
   function missing(v, cfg) {
     cfg = cfg || {}; var m = [];
     if (!v.vert.length) m.push('vert'); if (!v.dept.length) m.push('dept');
-    if (!cfg.job) { if (!v.titles.length) m.push('titles'); if (String(v.yrs) === '' ) m.push('yrs'); if (!v.sen) m.push('sen'); if (!String(v.city || '').trim()) m.push('city'); }
+    if (!cfg.job) { if (!v.titles.length) m.push('titles'); if (String(v.yrs) === '' ) m.push('yrs'); if (!v.sen) m.push('sen'); if (!String(v.city || '').trim()) m.push('city'); if (v.ft === 'yes' && !String(v.company || '').trim()) m.push('company'); }
     return m;
   }
   function vals(c, cfg) {
@@ -651,16 +672,33 @@ var PFX = (function () {
         profHint: 'Tap an item to set proficiency: ' + PRF.map(function (p) { return p.l; }).join(' → ') }),
       skOther: (v.equip || []).indexOf('SKL-OTH') >= 0 || (v.skills || []).indexOf('SKL-OTH') >= 0, skOtherText: v.skillsOther || '', onSkOther: function (e) { set(Object.assign({}, v, { skillsOther: e.target.value })); },
       alt: v.alt, altPh: PM.field('F05').placeholder || 'e.g. DOP, First AC', altHelp: PM.field('F05').helper, onAlt: function (e) { set(Object.assign({}, v, { alt: e.target.value })); },
-      altDept: v.altDept || '', altTitle: v.altTitle || '',
-      altVert: v.altVert || '', altVerts: (PM.m.verticals || []).map(function (x) { return { v: x.k, l: x.l }; }),
-      onAltVert: function (e) { set(Object.assign({}, v, { altVert: e.target.value, altDept: '', altTitle: '', alt: '' })); },
-      altDDis: !v.altVert, altDCls: v.altVert ? 'inp' : 'inp is-off', altDPh: v.altVert ? 'Select department' : 'Pick a vertical first',
-      altDepts: (PM.m.departments || []).filter(function (d) { return d.v === v.altVert; }).map(function (d) { return { v: d.k, l: d.l }; }),
-      altTitles: (PM.m.titles || []).filter(function (t) { return t.d === v.altDept && v.titles.indexOf(t.k) < 0; }).map(function (t) { return { v: t.k, l: t.l }; }),
-      altTDis: !v.altDept, altTCls: v.altDept ? 'inp' : 'inp is-off', altTPh: v.altDept ? 'Select work title' : 'Pick a department first',
-      altHelp2: 'Pick the vertical, then the department, then the one work title you also take up (e.g. a Camera Operator who also works as a DIT). One alternative work title only.',
-      onAltDept: function (e) { set(Object.assign({}, v, { altDept: e.target.value, altTitle: '', alt: '' })); },
-      onAltTitle: function (e) { var k = e.target.value, t = (PM.m.titles || []).filter(function (x) { return x.k === k; })[0]; set(Object.assign({}, v, { altTitle: k, alt: t ? t.l : '' })); },
+      // R14 · Alternative Work Titles: several entries, each with its own Vertical → Department → Work Title
+      altRows: alts(v).map(function (r, i, A) {
+        var setRow = function (p) { var nA = A.map(function (x, j) { return j === i ? Object.assign({}, x, p) : x; }); set(withAlts(v, nA)); };
+        var taken = A.filter(function (x, j) { return j !== i && x.title; }).map(function (x) { return x.title; });
+        return { n: String(i + 1), label: 'Alternative Work Title ' + (i + 1), idV: 'pf-alt-v' + i, idD: 'pf-alt-d' + i, idT: 'pf-alt-t' + i,
+          vert: r.vert, dept: r.dept, title: r.title,
+          verts: (PM.m.verticals || []).map(function (x) { return { v: x.k, l: x.l }; }),
+          depts: (PM.m.departments || []).filter(function (d) { return d.v === r.vert; }).map(function (d) { return { v: d.k, l: d.l }; }),
+          titles: (PM.m.titles || []).filter(function (t) { return t.d === r.dept && v.titles.indexOf(t.k) < 0 && taken.indexOf(t.k) < 0; }).map(function (t) { return { v: t.k, l: t.l }; }),
+          dDis: !r.vert, dCls: r.vert ? 'inp' : 'inp is-off', dPh: r.vert ? 'Select department' : 'Pick a vertical first',
+          tDis: !r.dept, tCls: r.dept ? 'inp' : 'inp is-off', tPh: r.dept ? 'Select work title' : 'Pick a department first',
+          onVert: function (e) { setRow({ vert: e.target.value, dept: '', title: '' }); },
+          onDept: function (e) { setRow({ dept: e.target.value, title: '' }); },
+          onTitle: function (e) { setRow({ title: e.target.value }); },
+          canRemove: A.length > 1 || !!(r.vert || r.dept || r.title),
+          remove: function () { var nA = A.filter(function (x, j) { return j !== i; }); set(withAlts(v, nA.length ? nA : [{ vert: '', dept: '', title: '' }])); },
+          removeAria: 'Remove alternative work title ' + (i + 1) };
+      }),
+      altCanAdd: alts(v).every(function (r) { return !!r.title; }),
+      altAddOff: !alts(v).every(function (r) { return !!r.title; }),
+      altAdd: function () { var A = alts(v); if (!A.every(function (r) { return !!r.title; })) return; set(withAlts(v, A.concat([{ vert: '', dept: '', title: '' }]))); },
+      altHelp2: 'Pick the vertical, then the department, then a work title you also take up (e.g. a Camera Operator who also works as a DIT). Add as many as you need.',
+      // R14 · Full-time employment
+      ft: v.ft || '', ftYes: v.ft === 'yes', ftNo: v.ft === 'no', ftYesCls: v.ft === 'yes' ? 'on' : '', ftNoCls: v.ft === 'no' ? 'on' : '',
+      pickFtYes: function () { set(Object.assign({}, v, { ft: 'yes' })); }, pickFtNo: function () { set(Object.assign({}, v, { ft: 'no', company: '' })); },
+      company: v.company || '', onCompany: function (e) { set(Object.assign({}, v, { company: e.target.value })); },
+      coErr: tried && miss.indexOf('company') >= 0, coCls: tried && miss.indexOf('company') >= 0 ? 'inp bad' : 'inp',
       altPh2: PM.field('F05').placeholder,
       yrs: v.yrs, yrsErr: tried && miss.indexOf('yrs') >= 0, yrsCls: tried && miss.indexOf('yrs') >= 0 ? 'inp bad' : 'inp',
       onYrs: function (e) { var n = String(e.target.value).replace(/[^0-9]/g, '').slice(0, 2); set(Object.assign({}, v, { yrs: n })); },
@@ -683,7 +721,7 @@ var PFX = (function () {
         add: function () { if (!String(st.cf.project || '').trim()) return c.setState({ cf: Object.assign({}, st.cf, { tried: true }) }); set(Object.assign({}, v, { credits: v.credits.concat([{ project: st.cf.project.trim(), type: st.cf.type || '', role: st.cf.role || '' }]) })); c.setState({ cf: null }); },
         cancel: function () { c.setState({ cf: null }); } } : {},
       cfOpen: !!st.cf, cfClosed: !st.cf, openCf: function () { c.setState({ cf: { project: '', type: '', role: '' } }); },
-      errN: miss.length, hasErr: tried && miss.length > 0, errText: 'Complete the required fields: ' + miss.map(function (k) { return k === 'yrs' ? 'Experience (years)' : k === 'city' ? 'City' : DEF[k].title; }).join(', ')
+      errN: miss.length, hasErr: tried && miss.length > 0, errText: 'Complete the required fields: ' + miss.map(function (k) { return k === 'yrs' ? 'Experience (years)' : k === 'city' ? 'City' : k === 'company' ? 'Company Name' : DEF[k].title; }).join(', ')
     };
     // selection panel
     var panel = { open: false };
@@ -719,7 +757,7 @@ var PFX = (function () {
     var L = PM.label; v = v || empty();
     return { has: v.titles.length > 0, titleTags: v.titles.map(function (t) { return { l: L(t) + (t === v.primary ? ' · primary' : ''), cls: t === v.primary ? 'badge b-p' : 'tag' }; }),
       equipTags: v.equip.map(function (k) { return L(k) + ' · ' + L(v.prof[k] || 'PRF-02'); }), specTags: v.spec.map(L), langTags: v.langs.map(L),
-      kv: [['Vertical', v.vert.map(L).join(', ')], ['Department', v.dept.map(L).join(', ')], ['Primary Work Title', L(v.primary || v.titles[0])], ['Alternate title', v.alt], ['Seniority', L(v.sen)], ['Experience (years)', String(v.yrs)],
+      kv: [['Vertical', v.vert.map(L).join(', ')], ['Department', v.dept.map(L).join(', ')], ['Primary Work Title', L(v.primary || v.titles[0])], ['Alternate title', v.alt], ['Full-time employee', v.ft === 'yes' ? 'Yes' + (v.company ? ' · ' + v.company : '') : v.ft === 'no' ? 'No' : ''], ['Seniority', L(v.sen)], ['Experience (years)', String(v.yrs)],
         ['Availability', L(v.avl)], ['Engagement', v.eng.map(L).join(', ')], ['Location', [v.city, v.state].filter(Boolean).join(', ')], ['Travel radius', +v.radius ? v.radius + ' km' + (v.travel ? ' · willing to travel' : '') : 'Local only'], ['Portfolio / Showreel', v.reel]]
         .filter(function (r) { return r[1]; }).map(function (r) { return { k: r[0], v: r[1] }; }),
       credits: v.credits.map(function (c) { return { project: c.project, sub: [L(c.type), L(c.role)].filter(Boolean).join(' · ') }; }), hasCredits: v.credits.length > 0,

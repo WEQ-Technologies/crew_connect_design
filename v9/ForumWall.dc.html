@@ -23,9 +23,22 @@ a{color:#7C3AED}a:hover{color:#6527C8}
     <div class="seg" role="tablist" aria-label="{{cct.r2.entity_type}}" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
       <sc-for list="{{typeTabs}}" as="t" hint-placeholder-count="3"><button role="tab" class="{{t.cls}}" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
     </div>
-    <div class="row" style="gap: 10px"><button class="{{fBtnCls}}" onClick="{{openF}}" aria-label="{{cct.r2.open_filters}} {{fN}} {{cct.r2.selected}}" style="display: inline-flex; align-items: center; gap: 6px; flex: none"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"></path><circle cx="15" cy="6" r="2"></circle><circle cx="9" cy="12" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>{{cct.common.filters}}<sc-if value="{{fHasN}}" hint-placeholder-val="{{ false }}"><span style="min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #fff; color: #367A22; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">{{fN}}</span></sc-if></button><span class="t-c mut trunc sp">{{fSummary}}</span></div>
+    <!-- R14 · filters always visible, in this order: 1. Department  2. Association/Forum Name -->
+    <div class="cw-card fw-f">
+      <div class="cw-fl" role="tablist" aria-label="{{cct.r2.filter_notices}}">
+        <sc-for list="{{fwGroups}}" as="g" hint-placeholder-count="2"><button type="button" class="{{g.cls}}" role="tab" aria-selected="{{g.open}}" aria-expanded="{{g.open}}" onClick="{{g.toggle}}"><span class="trunc">{{g.label}}</span><sc-if value="{{g.hasN}}" hint-placeholder-val="{{ false }}"><span class="cw-n">{{g.n}}</span></sc-if><svg class="i i-sm cw-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></sc-for>
+      </div>
+      <sc-if value="{{fwHasOpen}}" hint-placeholder-val="{{ false }}">
+        <div class="cw-opts" role="group" aria-label="{{fwOpenLabel}}"><sc-for list="{{fwOpts}}" as="o" hint-placeholder-count="5"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.toggle}}"><sc-if value="{{o.isOn}}" hint-placeholder-val="{{ false }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; stroke-width: 2.6"><path d="m5 12 5 5 9-10"></path></svg></sc-if>{{o.label}}<sc-if value="{{o.hasType}}" hint-placeholder-val="{{ false }}"><span class="{{o.typeCls}}" style="margin-left: 4px">{{o.type}}</span></sc-if></button></sc-for></div>
+      </sc-if>
+      <sc-if value="{{fHasN}}" hint-placeholder-val="{{ false }}">
+        <div class="cw-applied">
+          <div class="row" style="gap: 8px"><span class="t-c b sp" style="color: #2C6619">{{fwAppliedText}}</span><button type="button" class="btn btn-t btn-sm" onClick="{{fwClear}}" style="min-height: 32px; padding-right: 0">{{cct.r10.cw_clear}}</button></div>
+          <div class="chips"><sc-for list="{{fwApplied}}" as="a" hint-placeholder-count="2"><span class="chip on cw-x">{{a.label}}<button type="button" onClick="{{a.remove}}" aria-label="{{a.aria}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></span></sc-for></div>
+        </div>
+      </sc-if>
+    </div>
   </div>
-  <sc-if value="{{fOpen}}" hint-placeholder-val="{{ false }}"><dc-import name="FiltersPage" sheet="yes" title="{{fTitle}}" sections="{{fSecs}}" value="{{fVal}}" preview="{{fPrev}}" noun="{{fNoun}}" commit="{{fApply}}" dismiss="{{fClose}}" hint-size="390px,844px" style="position: absolute; inset: 0; z-index: 60"></dc-import></sc-if>
   <div class="sc" style="padding-top: 0; gap: 12px">
     <div class="row t-c mut"><span class="sp">{{count}}</span><span>{{cct.common.newest_first}}</span></div>
     <sc-if value="{{showPinZone}}" hint-placeholder-val="{{ false }}">
@@ -179,7 +192,8 @@ class Component extends DCLogic {
         togglePin: () => (premium ? this.setState({ pins: { ...s.pins, [x.entity]: !s.pins[x.entity] } }) : this.setState({ upg: true })) };
     };
     return {
-      barTitle: arch ? cc("common.older_notices") : s.type === 'Association' ? cc("r2.association") : s.type === 'Forum' ? cc("r2.forum") : cc("r2.forum_wall"), // R13 · title follows the open entity type backHref: arch ? 'ForumWall.dc.html' : 'SeekerHome.dc.html',
+      barTitle: arch ? cc("common.older_notices") : s.type === 'Association' ? cc("r2.association") : s.type === 'Forum' ? cc("r2.forum") : cc("r2.forum_wall"), // R13 · title follows the open entity type
+      backHref: arch ? 'ForumWall.dc.html' : 'SeekerHome.dc.html',
       heading: arch ? cc("common.older_notices") : cc("r2.notices_from_associations_forums"),
       subhead: arch ? cc("r2.earlier_official_notices_newest_first") : cc("r2.official_updates_for_the_film_media_and"),
       typeTabs: [['All', cc("r2.all")], ['Association', cc("r2.associations")], ['Forum', cc("r2.forums")]].map(([k, l]) => ({ label: l, on: s.type === k, cls: s.type === k ? 'on' : '', pick: () => this.setState({ type: k, ent: 'All' }) })),
@@ -190,6 +204,26 @@ class Component extends DCLogic {
         { k: 'ent', title: s.type === 'Forum' ? cc("r2.forum") : s.type === 'Association' ? cc("r2.association") : cc("r2.association_forum"), def: 'All', opts: [{ v: 'All', l: cc("r2.all") }].concat(ents.map((e) => ({ v: e.id, l: e.name + ' · ' + (e.type === 'Forum' ? cc("r2.forum") : cc("r2.association")) }))) },
         { k: 'dept', title: cc("common.department"), multi: true, def: [], hint: cc("r2.show_notices_relevant_to_any_of_the"), opts: AF.depts.map((d) => ({ v: d, l: d })) }
       ],
+      // R14 · visible filters: Department (multi) then Association/Forum Name (single); options keep the Association / Forum badge
+      ...(() => {
+        const open = s.fwOpen || '';
+        const nameLbl = s.type === 'Forum' ? cc("r14.fw_forum_name") : s.type === 'Association' ? cc("r14.fw_assoc_name") : cc("r14.fw_name");
+        const G = [['dept', cc("common.department"), s.dept.length], ['ent', nameLbl, s.ent !== 'All' ? 1 : 0]];
+        const tp = (e) => (e.type === 'Forum' ? cc("r2.forum") : cc("r2.association"));
+        const opts = open === 'dept'
+          ? AF.depts.map((d) => { const on = s.dept.indexOf(d) >= 0; return { label: d, on: String(on), isOn: on, cls: on ? 'chip on' : 'chip', hasType: false, toggle: () => this.setState({ dept: on ? s.dept.filter((x) => x !== d) : s.dept.concat([d]) }) }; })
+          : open === 'ent'
+            ? ents.map((e) => { const on = s.ent === e.id; return { label: e.name, type: tp(e), typeCls: e.type === 'Forum' ? 'badge b-y' : 'badge b-p', hasType: s.type === 'All', on: String(on), isOn: on, cls: on ? 'chip on' : 'chip', toggle: () => this.setState({ ent: on ? 'All' : e.id }) }; })
+            : [];
+        const applied = s.dept.map((d) => ({ k: 'dept', v: d, l: d })).concat(s.ent !== 'All' ? [{ k: 'ent', v: s.ent, l: AF.byId[s.ent].name }] : []);
+        return {
+          fwGroups: G.map(([k, l, n]) => { const o = open === k; return { label: l, n: String(n), hasN: n > 0, open: String(o), cls: 'cw-f' + (o ? ' open' : '') + (n ? ' has' : ''), toggle: () => this.setState({ fwOpen: o ? '' : k }) }; }),
+          fwHasOpen: !!open, fwOpenLabel: open === 'dept' ? cc("common.department") : nameLbl, fwOpts: opts,
+          fwAppliedText: cc("r10.cw_applied", { n: applied.length }),
+          fwApplied: applied.map((a) => ({ label: a.l, aria: cc("r10.cw_remove", { f: a.l }), remove: () => (a.k === 'dept' ? this.setState({ dept: s.dept.filter((x) => x !== a.v) }) : this.setState({ ent: 'All' })) })),
+          fwClear: () => this.setState({ ent: 'All', dept: [], fwOpen: '' })
+        };
+      })(),
       fVal: { ent: s.ent, dept: s.dept },
       fPrev: (d) => scope.filter((x) => ok(x, { type: s.type, ent: d.ent, dept: d.dept || [] })).length,
       fApply: (d) => this.setState({ ent: d.ent || 'All', dept: d.dept || [], fOpen: false }),
@@ -202,7 +236,7 @@ class Component extends DCLogic {
     };
   }
 }
-ccHook(Component, ["upgFeature","closeUpg","fSecs","fVal","fPrev","fApply","fClose","fTitle","fNoun","list","pinned"]);
+ccHook(Component, ["fwGroups","fwOpts","fwApplied","upgFeature","closeUpg","fSecs","fVal","fPrev","fApply","fClose","fTitle","fNoun","list","pinned"]);
 </script>
 </body>
 </html>
