@@ -8,6 +8,11 @@
       "permanent": false
     },
     {
+      "source": "/liquid-glass",
+      "destination": "/liquid-glass/",
+      "permanent": false
+    },
+    {
       "source": "/v9",
       "destination": "/v9/",
       "permanent": false
@@ -118,6 +123,10 @@
       "destination": "/assets/:id.png"
     },
     {
+      "source": "/liquid-glass/_blob/:id",
+      "destination": "/liquid-glass/assets/:id.png"
+    },
+    {
       "source": "/v9/_blob/:id",
       "destination": "/v9/assets/:id.png"
     },
@@ -169,6 +178,28 @@
         {
           "key": "Access-Control-Allow-Origin",
           "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/liquid-glass",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/html; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/liquid-glass/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
@@ -414,6 +445,15 @@
     },
     {
       "source": "/v9/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/liquid-glass/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

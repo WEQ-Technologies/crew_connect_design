@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Matches</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./cc.css">
+<script src="./cc-liquid.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7C3AED}a:hover{color:#6527C8}
+.jm-hero{gap:10px;border-color:#E2D3A0;background:linear-gradient(150deg,rgba(255,246,218,.96) 0%,rgba(243,236,255,.94) 72%)}
+.jm-star{width:48px;height:48px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;color:#8A5300;background:linear-gradient(150deg,#FFF4CC,#F6E3A6);box-shadow:inset 0 1px 0 #fff}
+.jm-cmp{border-radius:18px;overflow:hidden;border:1px solid #EDE6F7;background:rgba(255,255,255,.92);font-size:13px}
+.jm-r{display:grid;grid-template-columns:1.55fr .8fr 1fr;align-items:center;border-top:1px solid #F1ECF8}
+.jm-r:first-child{border-top:0}
+.jm-r>span{padding:9px 10px}
+.jm-r>span:nth-child(n+2){text-align:center;font-weight:600}
+.jm-h b{display:block;font-size:14px}.jm-h i{display:block;font-style:normal;font-size:12px;color:#6B6676;font-weight:700}
+.jm-p{background:#FFF8E2}.jm-h .jm-p i{color:#8A5300}
+.jm-top{background:linear-gradient(90deg,#F3ECFF,#FFF4D6)}
+.jm-top>span:first-child{font-weight:800;color:#3E1A86}
+.jm-top .jm-p{background:transparent}
+.jm-yes{color:#2C6619}.jm-no{color:#A9A4B2}
+.jm-new{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:10px;background:#7C3AED;color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em}
+.jm-post{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#3E1A86;background:#F3EEFF;border:1px solid #E4D9FD;border-radius:10px;padding:5px 9px;align-self:flex-start}
+.jm-post svg{width:14px;height:14px;flex:none}
+</style>
+</helmet>
+<div class="ph">
+  <div class="bar"><a class="iconbtn" href="SeekerHome.dc.html" aria-label="{{cct.common.back}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a><div class="ttl">{{cct.common.job_digest}}</div><span class="{{planBadgeCls}}" style="margin-right: 12px">{{planBadge}}</span></div>
+
+  <!-- R8 · FREE: Job Matches is Premium — Free vs Premium comparison, Personalised Job Matches first -->
+  <sc-if value="{{free}}" hint-placeholder-val="{{ true }}">
+    <div class="sc" style="gap: 14px; padding-top: 4px">
+      <div class="card jm-hero">
+        <div class="row" style="gap: 12px; align-items: flex-start"><span class="jm-star" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" style="width: 24px; height: 24px"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg></span><div class="sp"><span class="prem-tag" style="margin-bottom: 6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>{{cct.r8.jm_premium_feature}}</span><div class="t-h2">{{cct.r8.jm_free_title}}</div></div></div>
+        <div class="t-s">{{cct.r8.jm_free_body}}</div>
+        <div class="why"><span>{{cct.r3.why_dept}}</span><span>{{cct.r3.why_title}}</span><span>{{cct.r3.why_skills}}</span><span>{{cct.r3.why_avail}}</span><span>{{cct.r3.why_loc}}</span></div>
+        <div class="glass-inset row" style="gap: 10px; padding: 10px 12px; border-radius: 12px"><span class="t-h1" style="color: #7C3AED">{{cct.r8.jm_count_n}}</span><span class="t-c">{{cct.r8.jm_count_free}}</span></div>
+      </div>
+      <div class="sec"><h2>{{cct.r8.jm_compare}}</h2></div>
+      <div class="jm-cmp" role="table" aria-label="{{cct.r7.cmp_label}}">
+        <div class="jm-r jm-h" role="row"><span role="columnheader"></span><span role="columnheader"><b>{{cct.common.free}}</b><i>₹0</i></span><span role="columnheader" class="jm-p"><b>{{cct.common.premium}}</b><i>{{cct.r7.cmp_price}}</i></span></div>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><div class="{{r.cls}}" role="row"><span role="rowheader">{{r.l}}</span><span role="cell" class="{{r.fc}}">{{r.f}}</span><span role="cell" class="{{r.pc}}">{{r.p}}</span></div></sc-for>
+      </div>
+      <div style="height: 76px"></div>
+    </div>
+    <div class="foot" style="flex-direction: column; gap: 6px">
+      <a class="btn btn-p w100" href="Subscription.dc.html"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>{{cct.r5.upg_cta}}</a>
+      <a class="btn btn-t w100" href="Jobs.dc.html" data-tab="find" style="min-height: 36px">{{cct.r2.browse_all_jobs_free}}</a>
+    </div>
+  </sc-if>
+
+  <!-- R8 · PREMIUM: personalised Job Matches — only new jobs you haven't applied to -->
+  <sc-if value="{{premium}}" hint-placeholder-val="{{ false }}">
+    <div class="sc" style="gap: 12px; padding-top: 4px">
+      <div class="card" style="gap: 8px; background: #3A1880; border-color: #3A1880; color: #fff">
+        <div class="t-c" style="color: #DCD0FE">{{cct.r8.jm_prem_over}}</div>
+        <div class="t-h1" style="color: #fff">{{headline}}</div>
+        <div class="t-c" style="color: #DCD0FE">{{cct.r7.otfy_sub}}</div>
+        <div class="t-c" style="color: #DCD0FE; opacity: .9">{{cct.r8.jm_excluded}}</div>
+      </div>
+      <div class="sec"><h2>{{cct.job_digest.matching_jobs}}</h2><span class="t-c mut">{{newText}}</span></div>
+      <sc-for list="{{matches}}" as="j" hint-placeholder-count="4">
+        <div class="card" style="gap: 8px">
+          <div class="row" style="gap: 6px"><sc-if value="{{j.isNew}}" hint-placeholder-val="{{ true }}"><span class="jm-new">{{cct.seeker_home.new}}</span></sc-if><span class="badge b-g">{{j.match}}</span><span class="sp"></span></div>
+          <a href="JobDetail.dc.html" data-job="{{j.variant}}" style="text-decoration: none; color: #1A1820"><div class="t-h3">{{j.title}}</div><div class="t-s mut">{{j.org}}</div></a>
+          <!-- posting date range (when the post went up · until when it is open) — separate from the work dates -->
+          <div class="jm-post" aria-label="{{cct.r8.jm_posting}}: {{j.posting}}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6"></path></svg><span>{{cct.r8.jm_posting}}: {{j.posting}}</span></div>
+          <div class="meta"><span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{j.loc}}</span><span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18"></path></svg>{{cct.r8.jm_work}}: {{j.work}}</span></div>
+          <div class="row" style="gap: 8px"><span class="pay sp">{{j.pay}}</span><a class="btn btn-s btn-sm" href="JobDetail.dc.html" data-job="{{j.variant}}">{{cct.r8.jm_details}}</a><button class="btn btn-p btn-sm" onClick="{{j.apply}}">{{cct.r8.jm_apply}}</button></div>
+        </div>
+      </sc-for>
+      <sc-if value="{{noMatches}}" hint-placeholder-val="{{ false }}"><div class="empty"><div class="t-h3">{{cct.r8.jm_none}}</div><div class="t-s mut">{{cct.r8.jm_none_sub}}</div><a class="btn btn-s btn-sm" href="Jobs.dc.html" data-tab="find">{{cct.r2.browse_all_jobs_free}}</a></div></sc-if>
+    </div>
+  </sc-if>
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status" style="bottom: 24px"><span class="ok"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="m5 12 5 5 9-10"></path></svg></span>{{toastText}}</div></sc-if>
+</div>
+</x-dc>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"plan": {"editor": "enum", "options": ["free", "active"], "default": "free"}, "store": {"editor": null}, "act": {"editor": null}, "$preview": {"width": 390, "height": 844}}'>
+/* CrewConnect content: user-facing text is read from crewconnect_content.json by content key. Edit the text there, not here. */
+var CC = (function (w) {
+  if (w.__ccContent) return w.__ccContent;
+  var doc = null, src = './crewconnect_content.json';
+  try {
+    var R = w.__resources, B = w.__resourceBlobs, k, v;
+    if (R) for (k in R) if (/crewconnect_content\.json$/.test(k)) { v = R[k]; if (B && B[v] instanceof Blob) v = URL.createObjectURL(B[v]); else if (B && B[k] instanceof Blob) v = URL.createObjectURL(B[k]); src = v; break; }
+    var x = new XMLHttpRequest(); x.open('GET', src, false); x.send(null);
+    if (x.status === 200 || (x.status === 0 && x.responseText)) doc = JSON.parse(x.responseText);
+  } catch (e) { console.error('[CrewConnect] crewconnect_content.json could not be loaded', e); }
+  var flat = {}, tree = {}, vmap = {}, changed = false;
+  function put(e) {
+    var t = (e.client_text === undefined || e.client_text === null || e.client_text === '') ? e.original_text : String(e.client_text);
+    flat[e.content_key] = t;
+    var p = e.content_key.split('.'), o = tree;
+    for (var i = 0; i < p.length - 1; i++) o = o[p[i]] || (o[p[i]] = {});
+    o[p[p.length - 1]] = t;
+    if (e.binding && e.binding !== 'direct' && t !== e.original_text) { vmap[e.original_text] = t; changed = true; }
+  }
+  if (doc) { (doc.shared || []).forEach(put); (doc.screens || []).forEach(function (s) { (s.content || []).forEach(put); }); }
+  else console.error('[CrewConnect] content file missing: text keys will show instead of copy');
+  return (w.__ccContent = { doc: doc, ok: !!doc, flat: flat, tree: tree, vmap: vmap, changed: changed });
+})(window);
+var cct = CC.tree;
+function cc(key, vars) {
+  var t = CC.flat[key];
+  if (t === undefined) return CC.ok ? '' : '[' + key + ']';
+  return vars ? t.replace(/\{(\w+)\}/g, function (m, n) { return Object.prototype.hasOwnProperty.call(vars, n) ? vars[n] : m; }) : t;
+}
+function ccv(x) { return (CC.changed && typeof x === 'string' && Object.prototype.hasOwnProperty.call(CC.vmap, x)) ? CC.vmap[x] : x; }
+function ccHook(C, skip) {
+  var rv = C.prototype.renderVals;
+  function tr(v, d, keep) {
+    if (typeof v === 'string') return ccv(v);
+    if (!v || typeof v !== 'object' || d > 6 || keep.indexOf(v) >= 0) return v;
+    var proto = Object.getPrototypeOf(v), out = v, i, k, n;
+    if (Array.isArray(v)) { for (i = 0; i < v.length; i++) { n = tr(v[i], d + 1, keep); if (n !== v[i]) { if (out === v) out = v.slice(); out[i] = n; } } return out; }
+    if (proto !== Object.prototype && proto !== null) return v;
+    for (k in v) { if (/^(v|value|id|key|href|src|cls|class\w*|\w*Cls|style|\w*Style|ini|data\w*|code|store|act)$/.test(k)) continue; n = tr(v[k], d + 1, keep); if (n !== v[k]) { if (out === v) out = Object.assign({}, v); out[k] = n; } }
+    return out;
+  }
+  C.prototype.renderVals = function () {
+    var o = rv.apply(this, arguments) || {};
+    if (CC.changed) {
+      var keep = [], self = this, k;
+      ['props', 'state'].forEach(function (s) { var x = self[s]; if (x && typeof x === 'object') { keep.push(x); for (k in x) if (x[k] && typeof x[k] === 'object') keep.push(x[k]); } });
+      var r = {};
+      for (k in o) r[k] = (skip.indexOf(k) >= 0) ? o[k] : tr(o[k], 0, keep);
+      o = r;
+    }
+    o.cct = cct;
+    return o;
+  };
+}
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    // Sample matches. posted / until = the job post's own date range (not the work dates).
+    this.jobs = [
+      { variant: 'main', title: cc("common.focus_puller_feature_film_hindi"), org: cc("common.lantern_pictures"), loc: cc("common.film_city_mumbai"), work: '4 Nov – 12 Dec 2026', pay: cc("common.inr_8_000_inr_12"), posted: '1 Nov', until: '15 Nov 2026', match: 'Focus Puller' },
+      { variant: 'tvc', title: cc("common.focus_puller_tvc_2_day"), org: cc("common.pinewood_ads"), loc: cc("common.bandra_mumbai"), work: '14 – 15 Nov 2026', pay: cc("common.inr_9_000_day"), posted: '3 Nov', until: '10 Nov 2026', match: 'Focus Puller' },
+      { variant: 'main', title: cc("job_digest.t_1st_ac_web_series_6"), org: 'Northlight Studios', loc: cc("common.andheri_west_mumbai"), work: '1 Dec 2026 – 4 Jan 2027', pay: cc("job_digest.inr_60_000_month"), posted: '28 Nov', until: '12 Dec 2026', match: '1st Assistant Camera', isNew: true },
+      { variant: 'main', title: cc("job_digest.focus_puller_short_film"), org: cc("common.third_bell_collective"), loc: cc("common.pune"), work: '8 – 11 Dec 2026', pay: cc("job_digest.inr_6_000_day"), posted: '29 Nov', until: '6 Dec 2026', match: 'Focus Puller', isNew: true },
+      { variant: 'main', title: cc("r8.jm_job5"), org: cc("common.bluebird_records"), loc: cc("common.versova_mumbai"), work: '15 – 17 Dec 2026', pay: cc("r8.jm_pay5"), posted: '30 Nov', until: '9 Dec 2026', match: '1st Assistant Camera', isNew: true },
+      { variant: 'main', title: cc("r8.jm_job6"), org: cc("common.saffron_frame"), loc: cc("common.bengaluru"), work: '5 – 9 Jan 2027', pay: cc("r8.jm_pay6"), posted: '27 Nov', until: '20 Dec 2026', match: 'Focus Puller' }
+    ];
+    this.state = { applied: {}, toast: '' };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const s = this.state, st = this.props.store || {}, act = this.props.act || (() => {});
+    const plan = this.props.plan || ((st.plans || {}).seeker) || 'free';
+    const premium = plan === 'active' || plan === 'expiring';
+    // Applied-job exclusion: anything already in "Jobs I applied to" or applied from here never shows again.
+    const appliedTitles = {}; ((st.crew || {}).apps || []).forEach((a) => { appliedTitles[a.title] = true; });
+    const list = this.jobs.filter((j) => !appliedTitles[j.title] && !s.applied[j.title]);
+    const newN = list.filter((j) => j.isNew).length;
+    const rows = [
+      [cc("r8.jm_row_matches"), '—', '✓', true], [cc("r8.jm_row_alerts"), '—', '✓'], [cc("r3.cmp_posts"), cc("r3.cmp_per_month", { n: 1 }), cc("r3.cmp_unlimited")], [cc("r3.cmp_apps"), cc("r3.cmp_per_month", { n: 2 }), cc("r3.cmp_unlimited")],
+      [cc("r3.cmp_profiles"), '—', '✓'], [cc("r7.cmp_pin"), '—', '✓'], [cc("r3.cmp_invoices"), '—', '✓'], [cc("r3.cmp_testimonials"), '—', '✓'], [cc("r3.cmp_calendar"), cc("r3.cmp_cal_free"), cc("r3.cmp_cal_prem")]
+    ].map((r) => ({ l: r[0], f: r[1], p: r[2], cls: 'jm-r' + (r[3] ? ' jm-top' : ''), fc: r[1] === '—' ? 'jm-no' : '', pc: 'jm-p' + (r[2] === '✓' ? ' jm-yes' : '') }));
+    return {
+      free: !premium, premium, rows,
+      planBadge: premium ? cc("r5.premium_badge") : cc("common.free"), planBadgeCls: premium ? 'prem-tag' : 'badge b-n',
+      headline: cc("r8.jm_headline", { n: list.length }), newText: newN ? cc("r8.jm_new_n", { n: newN }) : '',
+      matches: list.map((j) => ({ ...j, isNew: !!j.isNew, posting: cc("r8.jm_posting_range", { from: j.posted, to: j.until }),
+        apply: () => { act('apply', { variant: j.variant, title: j.title, org: j.org, loc: j.loc, dates: j.work, status: 'Applied', applied: cc("common.just_now"), isNew: true }); this.setState({ applied: { ...s.applied, [j.title]: true }, toast: cc("r8.jm_applied") }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ toast: '' }), 2400); } })),
+      noMatches: list.length === 0,
+      toast: !!s.toast, toastText: s.toast
+    };
+  }
+}
+ccHook(Component, ["matches","rows"]);
+</script>
+</body>
+</html>
